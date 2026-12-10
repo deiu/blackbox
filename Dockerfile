@@ -1,5 +1,5 @@
 # Multi-stage build for production deployment
-FROM node:20-alpine AS client-builder
+FROM node:26-alpine AS client-builder
 
 # Build the client
 WORKDIR /app/client
@@ -9,7 +9,7 @@ COPY client/ ./
 RUN npm run build
 
 # Production stage
-FROM node:20-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
